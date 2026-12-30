@@ -69,6 +69,8 @@ jobs:
           rm -rf /tmp/oc-src
           git clone --depth 1 https://gitlab.com/openconnect/openconnect.git /tmp/oc-src
           cd /tmp/oc-src/android
+          # Fix upstream lz4 install target trying to chmod /usr/local/bin without PREFIX
+          sed -i 's|BUILD_SHARED=no \\|BUILD_SHARED=no PREFIX=$(OC_SYSROOT) \\|' Makefile
           # Build static deps + standalone libopenconnect.so with 16 KB page alignment
           make ARCH=arm64 API_LEVEL=24 NDK="$NDK_PATH" EXTRA_LDFLAGS="-Wl,-z,max-page-size=16384" openconnect
           mkdir -p "$GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a"
