@@ -1,0 +1,2 @@
+-keep class org.infradead.libopenconnect.** { *; }
+-keepclassmembers class org.infradead.libopenconnect.** { *; }
